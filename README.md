@@ -89,6 +89,16 @@ programs.gazelle = {
   settings = {
     theme = "nord"; # choose your theme
   };
+
+  # when userTheme has children, settings.theme defaults to "user-theme".
+  userTheme = {
+    colors = {
+      primary = {
+        foreground = "#FFFFFF";
+        background = "#000000";
+      };
+    };
+  };
 ```
 
 Home Manager will automatically generate:
@@ -384,6 +394,8 @@ Gazelle supports all built-in Textual themes with automatic persistence.
 Create your own color schemes by editing `~/.config/gazelle/theme.toml`. The file is automatically generated with commented examples on first run.
 
 **Omarchy Users:** As long as you leave the `theme.toml` file commented out (default), your automatic theme syncing will continue working. Defining colors in this file will override the Omarchy theme.
+
+**Nix/Home-Manager Users:** There is a `userTheme` option to define a custom theme. When `userTheme` is not empty, settings.theme defaults to "user-theme".
 
 Your custom theme appears as "user-theme" in the theme picker (`Ctrl+P`).
 
