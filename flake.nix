@@ -21,7 +21,10 @@
           pname = "gazelle-tui";
           version = "1.8.5";
           src = ./.;
-          format = "other";
+          # Not a Python project: no pyproject.toml/setup.py, installed by hand.
+          # `pyproject = false` (the successor of `format = "other"`) also skips
+          # nixpkgs' pythonMetadataCheckHook, which needs a .dist-info.
+          pyproject = false;
 
           propagatedBuildInputs = with pythonPackages; [
             textual
